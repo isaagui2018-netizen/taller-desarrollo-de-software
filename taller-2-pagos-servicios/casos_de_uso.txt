@@ -1,0 +1,196 @@
+CU-01: Procesar pago de factura
+
+ID: CU-01
+Nombre: Procesar pago de factura de servicio público
+Actor primario: Cliente
+Actores secundarios: Sistema de pagos, Cuenta de Ahorros, Cuenta Corriente
+
+Precondiciones
+El cliente está registrado en el sistema.
+El cliente tiene una cuenta registrada.
+Existe una factura pendiente de pago.
+La cuenta tiene saldo disponible.
+Postcondiciones
+Se registra el pago realizado.
+Se actualiza el saldo de la cuenta.
+La factura queda marcada como pagada.
+El pago queda asociado al cliente.
+
+Flujo principal
+El cliente selecciona la opción Procesar pago.
+El sistema muestra las facturas pendientes del cliente.
+El cliente selecciona una factura.
+El sistema muestra el valor de la factura.
+El cliente selecciona la cuenta desde la cual realizará el pago.
+El sistema valida que la cuenta tenga saldo suficiente.
+El cliente confirma el pago.
+El sistema descuenta el valor de la factura de la cuenta.
+El sistema registra el pago.
+El sistema actualiza el estado de la factura a pagada.
+El sistema muestra la confirmación del pago.
+
+Flujos alternativos
+
+5a. El cliente selecciona otra cuenta
+
+El cliente cambia la cuenta seleccionada.
+El sistema valida la nueva cuenta.
+El proceso continúa en el paso 6.
+
+7a. El cliente cancela el pago
+
+El cliente selecciona cancelar.
+El sistema no realiza ningún descuento.
+El caso de uso termina.
+Excepciones
+
+6a. Saldo insuficiente
+
+El sistema detecta que la cuenta no tiene saldo suficiente.
+El sistema informa al cliente.
+El pago no se realiza.
+
+8a. Error al procesar el pago
+
+El sistema no puede completar la operación.
+El sistema conserva los saldos originales.
+El sistema informa que el pago no pudo realizarse.
+
+-----------------------------------------------------------------------------------
+
+CU-02: Obtener saldo de cuenta
+
+ID: CU-02
+Nombre: Consultar saldo de cuenta
+Actor primario: Cliente
+Actor secundario: Sistema de cuentas
+
+Precondiciones
+El cliente está registrado.
+El cliente posee una cuenta activa.
+
+Postcondiciones
+El saldo de la cuenta es mostrado al cliente.
+No se realizan modificaciones en la cuenta.
+Flujo principal
+El cliente ingresa a la opción Consultar saldo.
+El sistema muestra las cuentas asociadas al cliente.
+El cliente selecciona una cuenta.
+El sistema consulta el saldo actual.
+El sistema muestra el saldo disponible.
+
+Flujos alternativos
+
+3a. El cliente selecciona otra cuenta
+
+El cliente selecciona una cuenta diferente.
+El sistema consulta el saldo correspondiente.
+El sistema muestra el saldo.
+
+3b. El cliente cancela la consulta
+
+El cliente cancela la operación.
+El sistema regresa al menú principal.
+Excepciones
+
+4a. La cuenta no existe
+
+El sistema no encuentra la cuenta.
+El sistema informa el error.
+
+4b. Error al consultar el saldo
+
+El sistema presenta un problema al consultar la información.
+El sistema informa al cliente.
+
+-------------------------------------------------------------------------------------
+
+CU-03: Obtener pagos por cliente
+
+ID: CU-03
+Nombre: Consultar pagos realizados por cliente
+Actor primario: Cliente
+Actor secundario: Sistema de pagos
+
+Precondiciones
+El cliente está registrado.
+Existen pagos asociados al cliente.
+
+Postcondiciones
+Se muestra el historial de pagos del cliente.
+Flujo principal
+El cliente selecciona la opción Consultar pagos.
+El sistema identifica al cliente.
+El sistema busca los pagos asociados al cliente.
+El sistema organiza los pagos registrados.
+El sistema muestra el historial de pagos.
+
+Flujos alternativos
+3a. Consultar pagos por período
+
+El cliente ingresa un rango de fechas.
+El sistema busca los pagos realizados durante ese período.
+El sistema muestra los resultados.
+
+4a. El cliente desea consultar un pago específico
+
+El cliente selecciona un pago.
+El sistema muestra los detalles del pago.
+Excepciones
+
+3b. El cliente no tiene pagos registrados
+
+El sistema no encuentra pagos asociados.
+El sistema informa que no existen pagos registrados.
+
+3c. Error al consultar la información
+
+El sistema presenta un error.
+El sistema informa que no fue posible consultar los pagos.
+
+---------------------------------------------------------------------------------------
+
+CU-04: Obtener facturas por cliente
+
+ID: CU-04
+Nombre: Consultar facturas de un cliente
+Actor primario: Cliente
+Actor secundario: Sistema de facturación
+
+Precondiciones
+El cliente está registrado en el sistema.
+
+Postcondiciones
+Se muestran las facturas asociadas al cliente.
+No se modifica ninguna factura.
+
+Flujo principal
+El cliente selecciona la opción Consultar facturas.
+El sistema identifica al cliente.
+El sistema busca las facturas asociadas.
+El sistema clasifica las facturas según su estado.
+El sistema muestra las facturas encontradas.
+
+Flujos alternativos
+4a. Consultar solamente facturas pendientes
+
+El cliente selecciona el filtro de facturas pendientes.
+El sistema muestra únicamente las facturas pendientes.
+
+4b. Consultar facturas pagadas
+
+El cliente selecciona el filtro de facturas pagadas.
+El sistema muestra las facturas correspondientes.
+Excepciones
+
+3a. El cliente no tiene facturas
+
+El sistema no encuentra facturas asociadas.
+El sistema informa que no existen facturas registradas.
+
+3b. Error al consultar las facturas
+
+El sistema no puede obtener la información.
+El sistema informa al cliente.
+
+--------------------------------------------------------------------------------
